@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3 uid="uid://bivm1y6cw43q3"]
+
+[ext_resource type="Texture2D" uid="uid://dy4aakvm1b8yp" path="res://Textures/my_floor.png" id="1_2umbi"]
+[ext_resource type="Texture2D" uid="uid://d25vegsi0pf71" path="res://icon.svg" id="1_ed3bj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q6kmq"]
+albedo_texture = ExtResource("1_2umbi")
+uv1_scale = Vector3(3, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rovpw"]
+lightmap_size_hint = Vector2i(14, 16)
+material = SubResource("StandardMaterial3D_q6kmq")
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tm3fv"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26oci"]
+albedo_texture = ExtResource("1_ed3bj")
+uv1_scale = Vector3(3, 2, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mba4t"]
+material = SubResource("StandardMaterial3D_26oci")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_st5d7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fexjw"]
+albedo_color = Color(0.388235, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ubg8j"]
+material = SubResource("StandardMaterial3D_fexjw")
+size = Vector3(1, 0.5, 1)
+
+[node name="MeshLib" type="Node3D"]
+
+[node name="Floor" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_rovpw")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_tm3fv")
+
+[node name="Wall" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="WallMesh" type="MeshInstance3D" parent="Wall"]
+mesh = SubResource("BoxMesh_mba4t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+shape = SubResource("BoxShape3D_st5d7")
+
+[node name="Goal" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+collision_layer = 2
+collision_mask = 2
+
+[node name="GoalMesh" type="MeshInstance3D" parent="Goal"]
+mesh = SubResource("BoxMesh_ubg8j")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Goal"]
+shape = SubResource("BoxShape3D_tm3fv")

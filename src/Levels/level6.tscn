@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://eibqvlvl1ptq"]
+
+[ext_resource type="PackedScene" uid="uid://dy2i62vw7irfx" path="res://level_base.tscn" id="1_idmlv"]
+[ext_resource type="PackedScene" uid="uid://cfkyyjbis3c82" path="res://blox.tscn" id="2_m4ss6"]
+
+[node name="Level6" instance=ExtResource("1_idmlv")]
+
+[node name="World" parent="." index="1"]
+data = {
+"cells": PackedInt32Array(-6, 2, 0, -5, 3, 0, -4, 3, 0, -5, 1, 0, -6, 1, 0, -4, 1, 0, -65536, 1, 0, -65536, 0, 0, -1, 0, 0, -2, 0, 0, -65535, 0, 0, -65534, 0, 0, -65533, 0, 0, -65533, 1, 2, -65532, 0, 0, -65532, 1, 2, -65532, 2, 2, -3, 0, 0, -4, 0, 0, -5, 0, 0, -6, 0, 0, -6, 65535, 0, -65534, 1, 0, -65533, 2, 0, -65531, 1, 0, -65531, 2, 0, -65532, 3, 0, -4, 65535, 0, -5, 65535, 0, -6, 3, 0, -5, 2, 0, -4, 2, 0)
+}
+
+[node name="PlayerV2" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1)
+
+[node name="Blox" parent="." index="6" instance=ExtResource("2_m4ss6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="Blox2" parent="." index="7" instance=ExtResource("2_m4ss6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 3)
+
+[node name="Blox3" parent="." index="8" instance=ExtResource("2_m4ss6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -1)

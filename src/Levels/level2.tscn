@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctpr67xdmmbdp"]
+
+[ext_resource type="PackedScene" uid="uid://dy2i62vw7irfx" path="res://level_base.tscn" id="1_n22yl"]
+[ext_resource type="PackedScene" uid="uid://cfkyyjbis3c82" path="res://blox.tscn" id="2_wbn7l"]
+
+[node name="Level2" instance=ExtResource("1_n22yl")]
+
+[node name="World" parent="." index="1"]
+data = {
+"cells": PackedInt32Array(-65535, 0, 0, -65536, 0, 0, -1, 0, 0, -65535, 1, 0, -65535, 65535, 0, -65536, 65535, 0, -65534, 0, 0, -2, 0, 0, -3, 1, 0, -3, 0, 0, -3, 65535, 0, -4, 65535, 0, -4, 0, 0, -4, 1, 0, -65533, 65535, 0, -65533, 0, 0, -65533, 1, 0, -65532, 1, 0, -65532, 0, 2, -65532, 65535, 0, -65531, 65535, 0, -65531, 0, 0, -65531, 1, 0, -1, 65535, 0, -5, 1, 0, -5, 0, 0, -5, 65535, 0)
+}
+
+[node name="PlayerV2" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Blox" parent="." index="6" instance=ExtResource("2_wbn7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)

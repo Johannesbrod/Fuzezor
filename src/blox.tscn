@@ -1,0 +1,95 @@
+[gd_scene load_steps=15 format=3 uid="uid://cfkyyjbis3c82"]
+
+[ext_resource type="Script" path="res://blox.gd" id="1_ip6fm"]
+[ext_resource type="Texture2D" uid="uid://d3xsc4db1tsxx" path="res://Textures/metal_plate_diff_4k.png" id="2_m213k"]
+[ext_resource type="Texture2D" uid="uid://datxgxcp5vmxy" path="res://Textures/metal_plate_metal_4k.png" id="3_3qn51"]
+[ext_resource type="Texture2D" uid="uid://dm0mjdapd8mne" path="res://Textures/metal_plate_nor_gl_4k.png" id="4_cop3j"]
+[ext_resource type="Texture2D" uid="uid://q2eyuo1i52bb" path="res://Textures/metal_plate_rough_4k.png" id="5_pygx7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5djf4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3r8c"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aatrm"]
+material = SubResource("StandardMaterial3D_a3r8c")
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omsvv"]
+albedo_color = Color(1, 0.384314, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d33n3"]
+material = SubResource("StandardMaterial3D_omsvv")
+size = Vector2(1, 1)
+orientation = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fafti"]
+albedo_color = Color(0.121569, 1, 0.25098, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hx3wx"]
+material = SubResource("StandardMaterial3D_fafti")
+size = Vector2(1, 1)
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cxc6o"]
+albedo_texture = ExtResource("2_m213k")
+metallic = 1.0
+metallic_texture = ExtResource("3_3qn51")
+roughness_texture = ExtResource("5_pygx7")
+normal_enabled = true
+normal_texture = ExtResource("4_cop3j")
+
+[sub_resource type="BoxMesh" id="BoxMesh_16dvw"]
+material = SubResource("StandardMaterial3D_cxc6o")
+
+[node name="Blox" type="Area3D"]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_ip6fm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+shape = SubResource("SphereShape3D_5djf4")
+
+[node name="Mesh" type="Node3D" parent="."]
+
+[node name="MeshInstanceY+" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+mesh = SubResource("PlaneMesh_aatrm")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstanceY-" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(4.37114e-08, 8.74228e-08, -1, 3.82137e-15, -1, -8.74228e-08, -1, 0, -4.37114e-08, 0, -0.5, 0)
+visible = false
+mesh = SubResource("PlaneMesh_aatrm")
+skeleton = NodePath("../..")
+
+[node name="MeshInstanceX+" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_d33n3")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstanceX-" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, -0.5, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_d33n3")
+skeleton = NodePath("../..")
+
+[node name="MeshInstanceZ+" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+visible = false
+mesh = SubResource("PlaneMesh_hx3wx")
+skeleton = NodePath("../../..")
+
+[node name="MeshInstanceZ-" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -0.5)
+visible = false
+mesh = SubResource("PlaneMesh_hx3wx")
+skeleton = NodePath("../..")
+
+[node name="MeshInstanceMetal" type="MeshInstance3D" parent="Mesh"]
+mesh = SubResource("BoxMesh_16dvw")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

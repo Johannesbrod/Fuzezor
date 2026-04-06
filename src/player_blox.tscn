@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3 uid="uid://btlewv8ymdmqn"]
+
+[ext_resource type="Texture2D" uid="uid://d3xsc4db1tsxx" path="res://Textures/metal_plate_diff_4k.png" id="2_ecavx"]
+[ext_resource type="Texture2D" uid="uid://datxgxcp5vmxy" path="res://Textures/metal_plate_metal_4k.png" id="3_dtj25"]
+[ext_resource type="Texture2D" uid="uid://dm0mjdapd8mne" path="res://Textures/metal_plate_nor_gl_4k.png" id="4_i7uoc"]
+[ext_resource type="Texture2D" uid="uid://q2eyuo1i52bb" path="res://Textures/metal_plate_rough_4k.png" id="5_qbyyr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fu6sc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igv3p"]
+albedo_color = Color(0.654902, 0.654902, 0.654902, 1)
+albedo_texture = ExtResource("2_ecavx")
+metallic = 1.0
+metallic_specular = 0.75
+metallic_texture = ExtResource("3_dtj25")
+roughness_texture = ExtResource("5_qbyyr")
+normal_enabled = true
+normal_texture = ExtResource("4_i7uoc")
+
+[sub_resource type="BoxMesh" id="BoxMesh_7n4jj"]
+material = SubResource("StandardMaterial3D_igv3p")
+
+[node name="PlayerBlox" type="Area3D"]
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+shape = SubResource("SphereShape3D_fu6sc")
+
+[node name="Mesh" type="Node3D" parent="."]
+
+[node name="MeshInstanceMetal" type="MeshInstance3D" parent="Mesh"]
+mesh = SubResource("BoxMesh_7n4jj")

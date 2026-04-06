@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://drom3g16t8jjs"]
+
+[ext_resource type="PackedScene" uid="uid://dy2i62vw7irfx" path="res://level_base.tscn" id="1_gdhnc"]
+
+[node name="Level1" instance=ExtResource("1_gdhnc")]
+
+[node name="World" parent="." index="1"]
+data = {
+"cells": PackedInt32Array(-65536, 0, 2, -65535, 0, 0, -65534, 0, 0, -65534, 1, 0, -65534, 2, 0, -65535, 2, 0, -65536, 2, 0, -1, 2, 0, -2, 2, 0, -2, 1, 0, -2, 0, 0, -2, 65535, 0, -2, 65534, 0, -1, 65534, 0, -65536, 65534, 0, -65535, 65534, 0, -65535, 65533, 0, -65536, 65533, 0, -1, 65533, 0, -1, 65532, 0, -65536, 65532, 0, -65535, 65532, 0)
+}
+
+[node name="PlayerV2" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
